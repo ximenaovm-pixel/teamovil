@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Feliz Cumpleaños 💚</title>
+  <style>
+    body {
+      font-family: 'Arial', sans-serif;
+      background: linear-gradient(#e8f5e9, #ffffff);
+      text-align: center;
+      padding: 50px;
+    }
+    .pantalla {
+      display: none;
+    }
+    .activa {
+      display: block;
+    }
+    button {
+      padding: 12px 25px;
+      font-size: 16px;
+      border: none;
+      border-radius: 20px;
+      background: #8fd19e; /* verde pastel */
+      color: #ffffff;
+      cursor: pointer;
+      margin-top: 20px;
+    }
+    .emoji {
+      font-size: 80px;
+      margin: 20px;
+    }
+    .apagada {
+      opacity: 0.2;
+      transition: opacity 0.5s ease;
+    }
+    .cupon {
+      border: 2px dashed #8fd19e;
+      padding: 20px;
+      border-radius: 20px;
+      background: #f1faf3;
+      display: inline-block;
+      margin-top: 20px;
+    }
+    h1, h2 {
+      color: #4f8f68;
+    }
+    p {
+      color: #355f46;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Pantalla 1 -->
+  <div id="p1" class="pantalla activa">
+    <h1>🎁 Tengo un regalo para ti</h1>
+    <div class="emoji">🎁</div>
+    <button onclick="mostrar(2)">Abrir regalo</button>
+  </div>
+
+  <!-- Pantalla 2 -->
+  <div id="p2" class="pantalla">
+    <h1>🎂 Feliz cumpleaños</h1>
+    <div class="emoji">🎂</div>
+    <p><strong>Feliz cumpleaños, te amo 💚</strong></p>
+    <button onclick="mostrar(3)">Siguiente</button>
+  </div>
+
+  <!-- Pantalla 3 -->
+  <div id="p3" class="pantalla">
+    <h1>🕯️ Pide un deseo</h1>
+    <div id="vela" class="emoji">🕯️</div>
+    <p>Da clic para que tu deseo se cumpla ✨</p>
+    <button onclick="apagarVela()">Pedir deseo</button>
+  </div>
+
+  <!-- Pantalla 4 -->
+  <div id="p4" class="pantalla">
+    <h1>💝 Deseo enviado</h1>
+    <p>
+      *PUM* 💫<br><br>
+      La vida promete intentar cumplírtelo  
+      porque eres la mejor persona del mundo 💚
+    </p>
+    <div class="cupon">
+      <h2>🎟️ CUPÓN ESPECIAL</h2>
+      <p>
+        Canjeable por:<br>
+        🤍 Un abrazo infinito<br>
+        🍚 Un arroz de los campos de Culiacán
+      </p>
+      <p><em>Válido cuando tú quieras</em></p>
+    </div>
+  </div>
+
+  <script>
+    function mostrar(num) {
+      document.querySelectorAll('.pantalla').forEach(p => p.classList.remove('activa'));
+      document.getElementById('p' + num).classList.add('activa');
+    }
+
+    function apagarVela() {
+      const vela = document.getElementById('vela');
+      vela.classList.add('apagada');
+      setTimeout(() => {
+        mostrar(4);
+      }, 700);
+    }
+  </script>
+
+</body>
+</html>
